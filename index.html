@@ -338,10 +338,10 @@ select {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(38px, 9vw, 68px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -2px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
   color: #080808;
-  white-space: nowrap;
+  white-space: normal;
   margin: 0 0 42px;
 }
 </style>
@@ -356,7 +356,7 @@ select {
     </header>
     <section class="page active" id="auth-screen">
   <div class="auth-container">
-    <div class="runestone-title">
+    <div class="auth-title">
   <span>Reaching</span>
   <span>Your</span>
   <span>Goals</span>
@@ -392,43 +392,53 @@ select {
   </div>
 </section>
 
-    <section class="page" id="home">
-      <div class="runestone-home">
-        <div class="runestone-title">
-  <h2 class="home-title">Reaching Your Goals</h2>
-        <button class="welcome-button" id="welcome-button" type="button">Welcome</button>
-        <div class="motivation-panel">
-          <p id="quote-text">“Great things are done by a series of small things brought together.”</p>
-          <span id="quote-author">— Vincent van Gogh</span>
-        </div>
-        <div class="main-goal-panel">
-          <div class="eyebrow">Your Main Goal</div>
-          <h3 id="home-goal">Set your first goal</h3>
-          <p id="home-deadline">Choose a goal and a time frame to get started.</p>
-        </div>
-                <div class="home-sections">
-          
-          <button class="home-section-card" onclick="showPage('tracking')" type="button">
-            <span>◷</span>
-            Goal Tracking
-          </button>
+    
+<section class="page" id="home">
+  <div class="runestone-home">
 
-          <button class="home-section-card" onclick="showPage('productivity')" type="button">
-            <span>✓</span>
-            Productivity
-          </button>
+    <h2 class="home-title">Reaching Your Goals</h2>
 
-          <button class="home-section-card" onclick="showPage('development')" type="button">
-            <span>✧</span>
-            Development
-          </button>
-          <button class="home-section-card" onclick="showPage('statistics')" type="button">
-  <span>▥</span>
-  Statistics
-</button>
-        </div>
-      </div>
-    </section>
+    <button class="welcome-button" id="welcome-button" type="button">
+      Welcome
+    </button>
+
+    <div class="motivation-panel">
+      <p id="quote-text">“Great things are done by a series of small things brought together.”</p>
+      <span id="quote-author">— Vincent van Gogh</span>
+    </div>
+
+    <div class="main-goal-panel">
+      <div class="eyebrow">Your Main Goal</div>
+      <h3 id="home-goal">Set your first goal</h3>
+      <p id="home-deadline">Choose a goal and a time frame to get started.</p>
+    </div>
+
+    <div class="home-sections">
+
+      <button class="home-section-card" onclick="showPage('tracking')" type="button">
+        <span>◷</span>
+        Goal Tracking
+      </button>
+
+      <button class="home-section-card" onclick="showPage('productivity')" type="button">
+        <span>✓</span>
+        Productivity
+      </button>
+
+      <button class="home-section-card" onclick="showPage('development')" type="button">
+        <span>✧</span>
+        Development
+      </button>
+
+      <button class="home-section-card" onclick="showPage('statistics')" type="button">
+        <span>▥</span>
+        Statistics
+      </button>
+
+    </div>
+  </div>
+</section>
+
 
     <section class="page" id="productivity">
       <button class="back-button" onclick="showPage('home')" type="button">
@@ -545,7 +555,6 @@ select {
 
 </section>
 
-
     <section class="page" id="tracking">
       <button class="back-button" onclick="showPage('home')" type="button">
   ← Back to Home
@@ -574,8 +583,7 @@ select {
 </div>
 
 <script>
-alert("JavaScript is working!");
-  const $ = (id) => document.getElementById(id);
+ const $ = (id) => document.getElementById(id);
   const read = (key, fallback) => {
     try {
       const value = window.localStorage ? localStorage.getItem("ryt_" + key) : null;
