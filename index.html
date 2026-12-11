@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaching Your Goals | Personal Growth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');
+  
+    :root {
+      --navy: #080808;
+      --navy-soft: #111111;
+      --blue: #111111;
+      --blue-light: #f0f0f0;
+      --ink: #111111;
+      --muted: #777777;
+      --paper: #ffffff;
+      --white: #ffffff;
+      --line: #e6e6e6;
+      --green: #111111;
+      --shadow: 0 8px 26px rgba(0, 0, 0, .045);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    em, i {
+  font-style: normal !important;
+}
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    button, input, textarea { font: inherit; }
+    input, textarea { color-scheme: light; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #111; outline-offset: 3px;
+    }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: block; }
+    .sidebar {
+      position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+      width: 100%; background: rgba(255,255,255,.96); color: #111;
+      border-top: 1px solid #e5e5e5; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: row; justify-content: center; gap: 0;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .brand { display: none; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
+      color: #dce7ff; font-size: 19px; margin-bottom: 14px;
+    }
+    .brand h1 { font-size: 18px; line-height: 1.25; margin: 0; letter-spacing: -.3px; }
+    .brand p { color: #aab8d1; font-size: 11px; letter-spacing: 1.7px; margin: 7px 0 0; text-transform: uppercase; }
+    .nav-label, .sidebar-note { display: none; }
+    .nav { width: min(100%, 560px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .nav button {
+      border: 0; background: transparent; color: #777; text-align: center;
+      border-radius: 14px; padding: 9px 5px; display: flex; flex-direction: column;
+      gap: 4px; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 650; transition: .2s;
+    }
+    .nav button:hover { background: #f4f4f4; color: #111; }
+    .nav button.active { background: #111; color: white; }
+    .nav .symbol { width: auto; text-align: center; font-size: 18px; line-height: 1; }
+    .main { width: 100%; min-width: 0; padding: 28px clamp(18px, 5vw, 48px) 120px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 34px; }
+    .eyebrow { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+    .topbar h2 { font-size: 23px; margin: 6px 0 0; letter-spacing: -.6px; }
+    .profile {
+      display: flex; align-items: center; gap: 10px; background: white; padding: 7px 13px 7px 7px;
+      border: 1px solid var(--line); border-radius: 30px; color: var(--ink); font-size: 12px;
+    }
+    .avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #f1f1f1; color: #111; font-weight: 700; }
+    .page { display: none; width: 100%; max-width: 100%; margin: 0 auto; }
+    .page.active { display: block; animation: appear .25s ease; }
+    @keyframes appear { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .welcome { margin-bottom: 24px; }
+    .welcome h3 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -1.1px; margin: 0 0 9px; }
+    .welcome p { color: var(--muted); font-size: 14px; margin: 0; }
+    .quote {
+      background: #f5f5f5; color: #111; border: 1px solid #e5e5e5; border-radius: var(--radius); padding: 27px 30px;
+      margin-bottom: 25px; position: relative; overflow: hidden;
+    }
+    .quote:after { content: "“"; position: absolute; right: 24px; top: -31px; font: 150px Georgia, serif; color: rgba(0,0,0,.045); }
+    .quote small { color: #777; text-transform: uppercase; letter-spacing: 1.6px; font-size: 9px; font-weight: 700; }
+    .quote p { font: 700 19px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 690px; margin: 13px 0 8px; position: relative; }
+    .quote span { color: #777; font-size: 11px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 21px; box-shadow: var(--shadow); }
+    .stat-card { min-height: 135px; }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; }
+    .stat-icon { width: 34px; height: 34px; display: grid; place-items: center; background: #f1f1f1; color: #111; border-radius: 11px; font-size: 16px; }
+    .stat-number { font-size: 29px; font-weight: 700; margin-top: 15px; letter-spacing: -.8px; }
+    .stat-caption { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 0 0 18px; }
+    .section-heading h3 { font-size: 21px; margin: 0 0 5px; letter-spacing: -.5px; }
+    .section-heading p { color: var(--muted); font-size: 12px; margin: 0; }
+    .content-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .goal-banner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .goal-banner h3 { margin: 7px 0; font-size: 21px; }
+    .goal-banner p { color: var(--muted); font-size: 12px; margin: 0; }
+    .goal-tag { background: #f1f1f1; color: #111; border-radius: 20px; padding: 7px 11px; font-size: 10px; white-space: nowrap; }
+    .field-label { display: block; color: #53617a; font-size: 11px; font-weight: 700; margin: 0 0 8px; }
+    .field {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+  background: #fbfcfe;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+}
+    .field:focus { border-color: #9db4df; box-shadow: 0 0 0 3px #eaf0fb; }
+    textarea.field { min-height: 90px; resize: vertical; line-height: 1.5; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-wrap { margin-bottom: 15px; }
+    .btn { border: 0; border-radius: 10px; padding: 11px 16px; background: #111; color: white; font-size: 12px; font-weight: 600; }
+    .btn:hover { background: #333; }
+    .btn.secondary { background: #f1f1f1; color: #111; }
+    .btn.secondary:hover { background: #dce6f8; }
+    .btn.danger { background: #f2f2f2; color: #333; }
+    .task-list { display: grid; gap: 9px; }
+    .task { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; }
+    .task input { accent-color: var(--green); width: 16px; height: 16px; }
+    .task-text { flex: 1; font-size: 12px; }
+    .task.done .task-text { color: #98a2b3; text-decoration: line-through; }
+    .task-date { color: #9aa4b4; font-size: 10px; }
+    .delete-task { border: 0; background: transparent; color: #a5aebe; font-size: 17px; padding: 2px 5px; }
+    .delete-task:hover { color: #bd615c; }
+    .progress-track { height: 9px; border-radius: 20px; background: #edf0f5; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: inherit; transition: width .25s; }
+    .progress-line { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin: 11px 0 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); }
+    .reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .reflection-grid .field-wrap { margin: 0; }
+    .reflection-grid .wide { grid-column: 1 / -1; }
+    .empty { color: var(--muted); font-size: 12px; text-align: center; padding: 22px 10px; }
+    .hint { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 12px; }
+    .footer { text-align: center; color: #a2aaba; font-size: 10px; padding: 30px 0 0; }
+
+    .main.home-mode .topbar { display: none; }
+    .runestone-home {
+      width: 100%; max-width: 620px; min-height: auto; margin: 0 auto;
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 20px 0 12px;
+    }
+    .runestone-title {
+  color: #080808;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin: 0 0 42px;
+  animation: titleFadeIn 1.5s ease-out both;
+}
+
+.runestone-title span {
+  display: block;
+  font-weight: 900;
+}
+
+.runestone-title small {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-top: 18px;
+  color: #777777;
+}
+      @keyframes titleFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+    .welcome-button {
+      width: min(100%, 560px); min-height: 92px; border: 0;
+      border-radius: 999px; background: #111; color: white;
+      font-size: clamp(23px, 4vw, 34px); font-weight: 650;
+      letter-spacing: -.5px; box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      padding: 18px 24px; transition: transform .18s, background .18s;
+    }
+    .welcome-button:active { transform: scale(.985); background: #333; }
+    .motivation-panel {
+      width: min(100%, 560px); min-height: 118px; margin-top: 22px;
+      border: 1px solid #d8dee8; border-radius: 34px;
+      background: #fff; padding: 24px 28px; display: flex;
+      flex-direction: column; justify-content: center; align-items: center;
+      box-shadow: 0 9px 24px rgba(20,35,60,.045);
+    }
+    .motivation-panel p {
+      color: #222b3d; font: 700 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0 0 8px;
+    }
+    .motivation-panel span { color: #7d899e; font-size: 11px; }
+    .main-goal-panel {
+      width: min(100%, 560px); margin-top: 35px; padding: 20px 18px 0;
+      border-top: 1px solid var(--line); text-align: center;
+    }
+    .main-goal-panel h3 { color: var(--navy); font-size: 21px; margin: 8px 0 5px; }
+    .main-goal-panel p { color: var(--muted); font-size: 11px; margin: 0; }
+    @media (max-width: 480px) {
+      .runestone-home { min-height: calc(100vh - 180px); padding-top: 28px; }
+      .runestone-title { margin-bottom: 42px; letter-spacing: -1.5px; }
+      .welcome-button { min-height: 78px; }
+      .motivation-panel { border-radius: 28px; padding: 22px 20px; }
+    }
+\n    @media (max-width: 780px) {
+      .main { padding: 22px 16px 120px; }
+      .topbar { margin-bottom: 25px; }
+      .topbar h2 { font-size: 19px; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .stat-card { min-height: 105px; }
+      .stat-number { margin-top: 8px; }
+      .content-card { padding: 18px; }
+      .quote { padding: 22px; }
+      .quote p { font-size: 17px; }
+    }
+    @media (max-width: 480px) {
+      .profile span:last-child { display: none; }
+      .form-row, .reflection-grid { grid-template-columns: 1fr; }
+      .reflection-grid .wide { grid-column: auto; }
+      .goal-banner { align-items: flex-start; flex-direction: column; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+    input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+.home-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.home-section-card {
+  min-height: 65px;
+  border: 1px solid #dedfe4;
+  border-radius: 16px;
+  background: white;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.home-section-card span {
+  font-size: 20px;
+}
+.back-button {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 0;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+#goal-start,
+#goal-end {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#goal-start,
+#goal-end {
+  height: 48px;
+}
+
+.field-wrap {
+  min-width: 0;
+}
+/* START SCREEN TITLE */
+.auth-title {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(54px, 12vw, 86px);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -4px;
+  color: #080808;
+  margin-bottom: 42px;
+}
+
+.auth-title span {
+  display: block;
+}
+
+.auth-title small {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  margin-top: 18px;
+  color: #777;
+}
+
+/* HOME TITLE */
+.home-title {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(23px, 6.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: #080808;
+  white-space: nowrap;
+  margin: 0 0 42px;
+}
+  </style>
+</head>
+<body>
+<div class="app">
+  
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">Your personal growth space</div><h2 id="page-title">Home</h2></div>
+      <div class="profile"><div class="avatar" id="avatar">U</div><span id="profile-name">Your profile</span></div>
+    </header>
+    <section class="page active" id="auth-screen">
+  <div class="auth-container">
+    <div class="runestone-title">
+  <span>Reaching</span>
+  <span>Your</span>
+  <span>Goals</span>
+  <small>and never give up</small>
+</div>
+    
+    <button type="button" id="show-signin">
+      Sign in
+    </button>
+
+    <button type="button" id="show-signup">
+      Create account
+    </button>
+    <div id="signin-form" style="display: none;">
+  <h2>Sign in</h2>
+
+  <input type="email" id="signin-email" placeholder="Email address">
+
+  <input type="password" id="signin-password" placeholder="Password">
+
+  <button type="button" id="signin-submit">Sign in</button>
+</div>
+
+<div id="signup-form" style="display: none;">
+  <h2>Create account</h2>
+
+  <input type="email" id="signup-email" placeholder="Email address">
+
+  <input type="password" id="signup-password" placeholder="Create password">
+
+  <button type="button" id="signup-submit">Create account</button>
+</div>
+  </div>
+</section>
+
+    <section class="page" id="home">
+      <div class="runestone-home">
+        <div class="runestone-title">
+  <h2 class="home-title">Reaching Your Goals</h2>
+        <button class="welcome-button" id="welcome-button" type="button">Welcome</button>
+        <div class="motivation-panel">
+          <p id="quote-text">“Great things are done by a series of small things brought together.”</p>
+          <span id="quote-author">— Vincent van Gogh</span>
+        </div>
+        <div class="main-goal-panel">
+          <div class="eyebrow">Your Main Goal</div>
+          <h3 id="home-goal">Set your first goal</h3>
+          <p id="home-deadline">Choose a goal and a time frame to get started.</p>
+        </div>
+                <div class="home-sections">
+          
+          <button class="home-section-card" onclick="showPage('tracking')" type="button">
+            <span>◷</span>
+            Goal Tracking
+          </button>
+
+          <button class="home-section-card" onclick="showPage('productivity')" type="button">
+            <span>✓</span>
+            Productivity
+          </button>
+
+          <button class="home-section-card" onclick="showPage('development')" type="button">
+            <span>✧</span>
+            Development
+          </button>
+          <button class="home-section-card" onclick="showPage('statistics')" type="button">
+  <span>▥</span>
+  Statistics
+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="productivity">
+      <button class="back-button" onclick="showPage('home')" type="button">
+  ← Back to Home
+</button>
+      <div class="section-heading"><div><h3>Productivity</h3><p>Turn your big goal into small, achievable daily actions.</p></div></div>
+      <div class="content-card">
+        <div class="field-wrap"><label class="field-label" for="task-input">Add a task for today</label><div style="display:flex;gap:9px"><input class="field" id="task-input" placeholder="For example: Read 10 pages" maxlength="120"><button class="btn" id="add-task">Add task</button></div></div>
+        <div class="task-list" id="task-list"><div class="empty">No tasks yet. Add one small step to begin.</div></div>
+        <p class="hint">Your tasks are saved in this browser on this device. Try to make each task clear and manageable.</p>
+      </div>
+      <div class="content-card">
+        <div class="section-heading"><div><h3>Today's progress</h3><p>Celebrate each completed step.</p></div></div>
+        <div class="progress-line"><span>Completed tasks</span><strong id="task-ratio">0 / 0</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="task-progress" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="development">
+      <button class="back-button" onclick="showPage('home')" type="button">
+  ← Back to Home
+</button>
+      <div class="section-heading"><div><h3>Development</h3><p>Reflect on your day. Understanding your progress helps you grow.</p></div></div>
+      <div class="content-card">
+        <div class="eyebrow" style="margin-bottom:18px">Daily reflection</div>
+        <div class="reflection-grid">
+          <div class="field-wrap"><label class="field-label" for="did">Today I did…</label><textarea class="field" id="did" placeholder="What did you accomplish today?"></textarea></div>
+          <div class="field-wrap"><label class="field-label" for="didnt">Today I didn't…</label><textarea class="field" id="didnt" placeholder="What didn't go as planned?"></textarea></div>
+          <div class="field-wrap wide"><label class="field-label" for="why">Why?</label><textarea class="field" id="why" placeholder="What influenced your day? What did you learn?"></textarea></div>
+          <div class="field-wrap wide"><label class="field-label" for="promise">I promise myself that tomorrow…</label><textarea class="field" id="promise" placeholder="What is one realistic step you want to take tomorrow?"></textarea></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><button class="btn" id="save-reflection">Save reflection</button><span id="reflection-status" class="hint" style="margin:0"></span></div>
+      </div>
+      <div class="content-card">
+        <div class="section-heading"><div><h3>Your reflection history</h3><p>Look back and notice what you've learned.</p></div></div>
+        <div id="reflection-history"><div class="empty">Your saved reflections will appear here.</div></div>
+      </div>
+    </section>
+    
+<section class="page" id="statistics">
+
+  <button class="back-button" onclick="showPage('home')" type="button">
+    ← Back to Home
+  </button>
+
+  <div class="section-heading">
+    <div>
+      <h3>Statistics</h3>
+      <p>Understand your progress. Discover your growth.</p>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="eyebrow">YOUR PERFORMANCE</div>
+
+    <div class="reflection-grid">
+
+      <div class="field-wrap">
+        <label class="field-label">Completion Rate</label>
+        <h2 id="stats-completion">0%</h2>
+        <p class="hint">Tasks completed during this period</p>
+      </div>
+
+      <div class="field-wrap">
+        <label class="field-label">Completed Tasks</label>
+        <h2 id="stats-completed">0</h2>
+        <p class="hint">Total completed tasks</p>
+      </div>
+
+      <div class="field-wrap">
+        <label class="field-label">Personal Best</label>
+        <h2 id="stats-best">0%</h2>
+        <p class="hint">Your highest completion rate</p>
+      </div>
+
+      <div class="field-wrap">
+        <label class="field-label">Planned Tasks</label>
+        <h2 id="stats-planned">0</h2>
+        <p class="hint">Tasks planned during this period</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="section-heading">
+      <div>
+        <h3>Progress Overview</h3>
+        <p>Your productivity over time.</p>
+      </div>
+    </div>
+
+    <div id="stats-chart">
+      <div class="empty">
+        Your progress chart will appear here.
+      </div>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="section-heading">
+      <div>
+        <h3>Insights</h3>
+        <p>Discover patterns in your progress.</p>
+      </div>
+    </div>
+
+    <div id="stats-insights">
+      <div class="empty">
+        Your personal insights will appear here.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+    <section class="page" id="tracking">
+      <button class="back-button" onclick="showPage('home')" type="button">
+  ← Back to Home
+</button>
+      <div class="section-heading"><div><h3>Goal Tracking</h3><p>Keep your main goal in sight and check in with your progress.</p></div></div>
+      <div class="content-card">
+        <div class="eyebrow" style="margin-bottom:17px">Your goal settings</div>
+        <div class="field-wrap"><label class="field-label" for="goal-input">What is your main goal?</label><input class="field" id="goal-input" placeholder="For example: Improve my English"></div>
+        <div class="form-row">
+          <div class="field-wrap"><label class="field-label" for="goal-start">Start date</label><input class="field" type="date" id="goal-start"></div>
+          <div class="field-wrap"><label class="field-label" for="goal-end">Target date</label><input class="field" type="date" id="goal-end"></div>
+        </div>
+        <button class="btn" id="save-goal">Save goal</button>
+        <p class="hint">Choose a goal that matters to you, then give yourself a realistic time frame.</p>
+      </div>
+      <div class="content-card">
+        <div class="section-heading"><div><h3>Progress measurement</h3><p>Estimate how far along you feel you are. You can update this at any time.</p></div></div>
+        <div class="progress-line"><span>My current progress</span><strong id="progress-value">0%</strong></div>
+        <input type="range" min="0" max="100" step="5" value="0" id="progress-slider">
+        <div class="progress-track" style="margin-top:15px"><div class="progress-fill" id="goal-progress" style="width:0%"></div></div>
+        <p class="hint">Progress is not always a straight line. Focus on what you are learning and the actions you can take next.</p>
+      </div>
+    </section>
+    <div class="footer">REACHING YOUR GOALS · A LITTLE PROGRESS EVERY DAY</div>
+  </main>
+</div>
+
+<script>
+alert("JavaScript is working!");
+  const $ = (id) => document.getElementById(id);
+  const read = (key, fallback) => {
+    try {
+      const value = window.localStorage ? localStorage.getItem("ryt_" + key) : null;
+      return value ? JSON.parse(value) : fallback;
+    } catch (error) { return fallback; }
+  };
+  const write = (key, value) => {
+    try { if (window.localStorage) localStorage.setItem("ryt_" + key, JSON.stringify(value)); }
+    catch (error) { console.warn("Local saving is unavailable in this preview.", error); }
+  };
+
+  let tasks = read("tasks", []);
+  let reflections = read("reflections", []);
+  let goal = read("goal", { name: "", start: "", end: "", progress: 0 });
+  let profileName = read("name", "");
+
+  const quotes = [
+    ["Great things are done by a series of small things brought together.", "Vincent van Gogh"],
+    ["It always seems impossible until it's done.", "Nelson Mandela"],
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["Success is the sum of small efforts, repeated day in and day out.", "Robert Collier"],
+    ["You don't have to see the whole staircase, just take the first step.", "Martin Luther King Jr."]
+  ];
+  const quoteIndex = Math.floor(Date.now() / 86400000) % quotes.length;
+  $("quote-text").textContent = "“" + quotes[quoteIndex][0] + "”";
+  $("quote-author").textContent = "— " + quotes[quoteIndex][1];
+
+  function showPage(page) {
+    document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === page));
+    document.querySelectorAll(".nav button").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+    const titles = { home: "Home", productivity: "Productivity", development: "Development", tracking: "Goal Tracking" };
+    $("page-title").textContent = titles[page] || "Home";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("click", () => showPage(btn.dataset.page)));
+
+  function renderTasks() {
+    const list = $("task-list");
+    list.innerHTML = "";
+    if (!tasks.length) list.innerHTML = '<div class="empty">No tasks yet. Add one small step to begin.</div>';
+    tasks.forEach(task => {
+      const row = document.createElement("div");
+      row.className = "task" + (task.done ? " done" : "");
+      const check = document.createElement("input"); check.type = "checkbox"; check.checked = task.done;
+      check.addEventListener("change", () => { task.done = check.checked; write("tasks", tasks); renderTasks(); updateOverview(); });
+      const label = document.createElement("span"); label.className = "task-text"; label.textContent = task.text;
+      const date = document.createElement("span"); date.className = "task-date"; date.textContent = task.date;
+      const del = document.createElement("button"); del.className = "delete-task"; del.textContent = "×"; del.setAttribute("aria-label", "Delete task");
+      del.addEventListener("click", () => { tasks = tasks.filter(t => t.id !== task.id); write("tasks", tasks); renderTasks(); updateOverview(); });
+      row.append(check, label, date, del); list.appendChild(row);
+    });
+    const completed = tasks.filter(t => t.done).length;
+    const percent = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
+    if ($("stats-completion")) {
+  $("stats-completion").textContent = percent + "%";
+}
+
+if ($("stats-completed")) {
+  $("stats-completed").textContent = completed;
+}
+
+if ($("stats-planned")) {
+  $("stats-planned").textContent = tasks.length;
+}
+    $("task-ratio").textContent = completed + " / " + tasks.length;
+    $("task-progress").style.width = percent + "%";
+  }
+  $("add-task").addEventListener("click", addTask);
+  $("task-input").addEventListener("keydown", e => { if (e.key === "Enter") addTask(); });
+  function addTask() {
+    const text = $("task-input").value.trim();
+    if (!text) { $("task-input").focus(); return; }
+    tasks.unshift({ id: Date.now(), text, done: false, date: new Date().toLocaleDateString() });
+    write("tasks", tasks); $("task-input").value = ""; renderTasks(); updateOverview();
+  }
+
+  function renderReflections() {
+    const history = $("reflection-history"); history.innerHTML = "";
+    if (!reflections.length) { history.innerHTML = '<div class="empty">Your saved reflections will appear here.</div>'; return; }
+    reflections.slice(0, 7).forEach(item => {
+      const card = document.createElement("div");
+      card.style.cssText = "padding:14px 0;border-bottom:1px solid var(--line)";
+      const date = document.createElement("div"); date.className = "eyebrow"; date.textContent = item.date;
+      card.appendChild(date);
+      [["Today I did", item.did], ["Today I didn't", item.didnt], ["Why", item.why], ["Tomorrow", item.promise]].forEach(([label, value]) => {
+        if (!value) return;
+        const p = document.createElement("p"); p.style.cssText = "font-size:12px;line-height:1.55;margin:8px 0;color:var(--ink)";
+        const strong = document.createElement("strong"); strong.textContent = label + ": ";
+        p.append(strong, document.createTextNode(value)); card.appendChild(p);
+      });
+      history.appendChild(card);
+    });
+  }
+  $("save-reflection").addEventListener("click", () => {
+    const item = { date: new Date().toLocaleDateString(), did: $("did").value.trim(), didnt: $("didnt").value.trim(), why: $("why").value.trim(), promise: $("promise").value.trim() };
+    if (!item.did && !item.didnt && !item.why && !item.promise) { $("reflection-status").textContent = "Write a few lines before saving."; return; }
+    reflections.unshift(item); write("reflections", reflections);
+    ["did", "didnt", "why", "promise"].forEach(id => $(id).value = "");
+    $("reflection-status").textContent = "Reflection saved.";
+    renderReflections(); updateOverview();
+  });
+
+  function loadGoal() {
+    $("goal-input").value = goal.name || "";
+    $("goal-start").value = goal.start || "";
+    $("goal-end").value = goal.end || "";
+    $("progress-slider").value = goal.progress || 0;
+    updateProgress();
+  }
+  $("save-goal").addEventListener("click", () => {
+    goal.name = $("goal-input").value.trim();
+    goal.start = $("goal-start").value;
+    goal.end = $("goal-end").value;
+    write("goal", goal); updateOverview();
+    $("save-goal").textContent = "Saved!";
+    setTimeout(() => $("save-goal").textContent = "Save goal", 1300);
+  });
+  $("progress-slider").addEventListener("input", () => {
+    goal.progress = Number($("progress-slider").value); write("goal", goal); updateProgress(); updateOverview();
+  });
+  function updateProgress() {
+    const value = Number(goal.progress || 0);
+    $("progress-value").textContent = value + "%";
+    $("goal-progress").style.width = value + "%";
+  }
+  function updateOverview() {
+    $("home-goal").textContent = goal.name || "Set your first goal";
+    let deadline = "Choose a goal and a time frame to get started.";
+    if (goal.start || goal.end) deadline = (goal.start ? "From " + goal.start : "Start date not set") + (goal.end ? " · Target: " + goal.end : "");
+    $("home-deadline").textContent = deadline;
+  }
+
+  // Optional display name: tap the profile label to personalize the greeting.
+  function editProfileName() {
+    const entered = prompt("What should we call you?");
+    if (entered && entered.trim()) { profileName = entered.trim(); write("name", profileName); setProfile(); }
+  }
+  $("welcome-button").addEventListener("click", editProfileName);
+  function setProfile() {
+    $("welcome-button").textContent = profileName ? "Welcome, " + profileName : "Welcome";
+  }
+
+  setProfile();
+  loadGoal();
+  renderTasks();
+  renderReflections();
+  updateOverview();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCecL9GXnl9TWElDUG7EINLlsRmIxe7YqM",
+    authDomain: "reaching-your-goals.firebaseapp.com",
+    projectId: "reaching-your-goals",
+    storageBucket: "reaching-your-goals.firebasestorage.app",
+    messagingSenderId: "86009687108",
+    appId: "1:86009687108:web:3b8f5f2d018fc93186e011",
+    measurementId: "G-F7210RSTKC"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+    const db = getFirestore(app);
+    document.getElementById("show-signin").addEventListener("click", () => {
+    document.getElementById("signin-form").style.display = "block";
+    document.getElementById("signup-form").style.display = "none";
+  });
+
+  document.getElementById("show-signup").addEventListener("click", () => {
+    document.getElementById("signup-form").style.display = "block";
+    document.getElementById("signin-form").style.display = "none";
+  });
+    // CREATE ACCOUNT
+  document.getElementById("signup-submit").addEventListener("click", async () => {
+    const email = document.getElementById("signup-email").value.trim();
+    const password = document.getElementById("signup-password").value;
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+  auth,
+  email,
+  password
+);
+
+const user = userCredential.user;
+
+await setDoc(doc(db, "users", user.uid), {
+  email: user.email,
+  createdAt: serverTimestamp(),
+  plan: "free"
+});
+
+window.showPage("home");
+    } catch (error) {
+      alert("Registration error: " + error.message);
+    }
+  });
+
+  // SIGN IN
+  document.getElementById("signin-submit").addEventListener("click", async () => {
+    const email = document.getElementById("signin-email").value.trim();
+    const password = document.getElementById("signin-password").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.showPage("home");
+    } catch (error) {
+      alert("Sign in error: " + error.message);
+    }
+  });
+
+  // CHECK AUTHENTICATION
+  onAuthStateChanged(auth, (user) => {
+  if (user) {
+    window.showPage("home");
+  } else {
+    window.showPage("auth-screen");
+  }
+});
+  
+  
+  </script>
+</body>
+</html>
