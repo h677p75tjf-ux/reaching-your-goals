@@ -159,10 +159,18 @@
 
     .main.home-mode .topbar { display: none; }
     .runestone-home {
-      width: 100%; max-width: 620px; min-height: auto; margin: 0 auto;
-      display: flex; flex-direction: column; justify-content: center;
-      align-items: center; text-align: center; padding: 20px 0 12px;
-    }
+  width: 100%;
+  max-width: 100%;
+  min-height: auto;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 12px 12px;
+  box-sizing: border-box;
+}
     .runestone-title {
   color: #080808;
   font-family: "Space Grotesk", sans-serif;
@@ -344,10 +352,7 @@ select {
   white-space: nowrap;
   margin: 0 0 42px;
 }
-.home-title .title-second-line {
-  display: inline-block;
-  margin-left: 0.7em;
-}
+
 </style>
 </head>
 <body>
