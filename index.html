@@ -268,12 +268,11 @@ select {
   max-width: 620px;
   margin-top: 24px;
 }
-
 .home-section-card {
   min-height: 65px;
-  border: 1px solid #dedfe4;
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 16px;
-  background: white;
+  background: rgba(0, 0, 0, 0.04);
   color: #171717;
   font-size: 14px;
   font-weight: 600;
@@ -281,6 +280,21 @@ select {
   align-items: center;
   justify-content: center;
   gap: 9px;
+}
+.home-section-card:nth-child(1) {
+  background: rgba(100, 149, 237, 0.13);
+}
+
+.home-section-card:nth-child(2) {
+  background: rgba(130, 180, 150, 0.15);
+}
+
+.home-section-card:nth-child(3) {
+  background: rgba(240, 190, 110, 0.16);
+}
+
+.home-section-card:nth-child(4) {
+  background: rgba(170, 145, 210, 0.15);
 }
 
 .home-section-card span {
@@ -352,6 +366,24 @@ select {
   white-space: nowrap;
   margin: 0 0 42px;
 }
+.home-title {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transform: none;
+}
+.home-title {
+  white-space: normal;
+  text-align: center;
+}
+
+.home-title .title-second-line {
+  display: block;
+  margin-left: 0;
+  text-align: center;
+}
 
 </style>
 </head>
@@ -405,7 +437,10 @@ select {
 <section class="page" id="home">
   <div class="runestone-home">
 
-    <h2 class="home-title">Reaching Your Goals</h2>
+    <h2 class="home-title">
+  Reaching Your<br>
+  <span class="title-second-line">Goals</span>
+</h2>
 
     <button class="welcome-button" id="welcome-button" type="button">
       Welcome
