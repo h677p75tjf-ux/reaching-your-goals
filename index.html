@@ -394,14 +394,16 @@ select {
 }
 
 /* HOME TITLE */
+/* HOME TITLE */
+
 .home-title {
   font-family: "Arial Black", Arial, sans-serif;
   font-size: clamp(48px, 9vw, 88px);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 0.98;
   letter-spacing: -3px;
-  color: var(--ink);
-  text-align: center;
+  color: #FFFFFF;
+  text-align: left;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -412,7 +414,7 @@ select {
   display: block;
   font-weight: 900;
   margin-left: 0;
-  text-align: center;
+  text-align: left;
 }
 #home-goal {
   color: #FFFFFF;
@@ -454,6 +456,27 @@ textarea::placeholder {
 
 input[type="date"] {
   color-scheme: light;
+}
+.home-greeting {
+  color: #A1A1AA;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: left;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: greetingFadeIn 1s ease forwards;
+}
+
+@keyframes greetingFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
 </head>
@@ -512,9 +535,7 @@ input[type="date"] {
   <span class="title-second-line">Goals</span>
 </h2>
 
-    <button class="welcome-button" id="welcome-button" type="button">
-      Welcome
-    </button>
+    <div class="home-greeting" id="home-greeting"></div>
 
     <div class="motivation-panel">
       <p id="quote-text">“Great things are done by a series of small things brought together.”</p>
@@ -882,10 +903,26 @@ if ($("stats-planned")) {
     const entered = prompt("What should we call you?");
     if (entered && entered.trim()) { profileName = entered.trim(); write("name", profileName); setProfile(); }
   }
-  $("welcome-button").addEventListener("click", editProfileName);
   function setProfile() {
-    $("welcome-button").textContent = profileName ? "Welcome, " + profileName : "Welcome";
+  const hour = new Date().getHours();
+  let greeting;
+
+  if (hour >= 5 && hour < 12) {
+    greeting = "Good morning";
+  } else if (hour >= 12 && hour < 17) {
+    greeting = "Good afternoon";
+  } else if (hour >= 17 && hour < 21) {
+    greeting = "Good evening";
+  } else {
+    greeting = "Good night";
   }
+
+  const greetingElement = $("home-greeting");
+
+  if (greetingElement) {
+    greetingElement.textContent = greeting;
+  }
+}
 
   setProfile();
   loadGoal();
