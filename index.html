@@ -396,23 +396,25 @@ select {
 /* HOME TITLE */
 /* HOME TITLE */
 
+/* HOME TITLE */
+
 .home-title {
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(48px, 9vw, 88px);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -3px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(44px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -2px;
   color: #FFFFFF;
   text-align: left;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  margin: 0 0 42px;
+  margin: 0;
 }
 
 .home-title .title-second-line {
   display: block;
-  font-weight: 900;
+  font-weight: 400;
   margin-left: 0;
   text-align: left;
 }
@@ -459,11 +461,14 @@ input[type="date"] {
 }
 .home-greeting {
   color: #A1A1AA;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.2;
   text-align: left;
-  margin-bottom: 12px;
+  text-transform: uppercase;
+  margin-bottom: 48px;
   opacity: 0;
   animation: greetingFadeIn 1s ease forwards;
 }
@@ -530,12 +535,12 @@ input[type="date"] {
 <section class="page" id="home">
   <div class="runestone-home">
 
-    <h2 class="home-title">
+    <div class="home-greeting" id="home-greeting"></div>
+
+<h2 class="home-title">
   Reaching Your<br>
   <span class="title-second-line">Goals</span>
 </h2>
-
-    <div class="home-greeting" id="home-greeting"></div>
 
     <div class="motivation-panel">
       <p id="quote-text">“Great things are done by a series of small things brought together.”</p>
