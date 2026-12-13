@@ -256,7 +256,12 @@
     .main-goal-panel h3 { color: var(--navy); font-size: 21px; margin: 8px 0 5px; }
     .main-goal-panel p { color: var(--muted); font-size: 11px; margin: 0; }
     @media (max-width: 480px) {
-      .runestone-home { min-height: calc(100vh - 180px); padding-top: 28px; }
+      .runestone-home {
+  min-height: calc(100vh - 180px);
+  padding-top: 28px;
+  align-items: stretch;
+  text-align: left;
+}
       .welcome-button { min-height: 78px; }
       .motivation-panel { border-radius: 28px; padding: 22px 20px; }
     }
