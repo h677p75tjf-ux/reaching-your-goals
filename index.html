@@ -392,10 +392,10 @@ select {
 /* HOME TITLE */
 
 .home-title {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Arial Black", Arial, sans-serif !important;
   font-size: clamp(44px, 8vw, 76px);
-  font-weight: 700;
-  line-height: 1.45;
+  font-weight: 900 !important;
+  line-height: 1.15;
   letter-spacing: -2px;
   color: #FFFFFF;
   text-align: left !important;
@@ -407,7 +407,8 @@ select {
 
 .home-title .title-second-line {
   display: block;
-  font-weight: 700;
+  font-family: "Arial Black", Arial, sans-serif !important;
+  font-weight: 900 !important;
   margin-left: 0;
   text-align: left !important;
 }
@@ -488,6 +489,24 @@ input[type="date"] {
     opacity: 1;
     transform: translateY(0);
   }
+}
+/* INPUT FIELDS */
+input,
+textarea,
+select {
+  background: #D1D1D6 !important;
+  color: #111111 !important;
+  border: 1px solid #444444 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777777 !important;
+  opacity: 1;
+}
+
+input[type="date"] {
+  color-scheme: light;
 }
 </style>
 </head>
