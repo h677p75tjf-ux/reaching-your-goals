@@ -390,13 +390,12 @@ select {
 /* HOME TITLE */
 
 /* HOME TITLE */
-
 .home-title {
-  font-family: "Arial Black", Arial, sans-serif !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: clamp(48px, 9vw, 88px);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.92;
-  letter-spacing: -3px;
+  letter-spacing: -1.5px;
   color: #FFFFFF;
   text-align: left;
   width: 100%;
@@ -404,6 +403,7 @@ select {
   box-sizing: border-box;
   margin: 0 0 42px;
 }
+
 #home-goal {
   color: #FFFFFF;
 }
@@ -520,6 +520,32 @@ textarea::placeholder {
 
 input[type="date"] {
   color-scheme: light;
+}
+/* STREAK COUNTER */
+
+#streak-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #FFFFFF;
+  background: #080808;
+  border: 1px solid #252525;
+  border-radius: 30px;
+  padding: 8px 13px;
+}
+
+.streak-fire {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.streak-number {
+  display: inline-block !important;
+  color: #FFFFFF !important;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
 }
 </style>
 </head>
@@ -848,8 +874,73 @@ input[type="date"] {
   );
 }
   document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("click", () => showPage(btn.dataset.page)));
+  function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-  function renderTasks() {
+function getStreakData() {
+  return JSON.parse(
+    localStorage.getItem("reachingGoalsStreak") ||
+    '{"count":0,"lastActiveDate":null}'
+  );
+}
+
+function updateStreakDisplay() {
+  const streak = getStreakData();
+  const today = getLocalDateKey();
+
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = getLocalDateKey(yesterdayDate);
+
+  let count = streak.count;
+
+  if (
+    streak.lastActiveDate !== today &&
+    streak.lastActiveDate !== yesterday
+  ) {
+    count = 0;
+  }
+
+  const number = $("streak-number");
+
+  if (number) {
+    number.textContent = count;
+  }
+}
+
+function recordStreakActivity() {
+  const streak = getStreakData();
+  const today = getLocalDateKey();
+
+  if (streak.lastActiveDate === today) {
+    updateStreakDisplay();
+    return;
+  }
+
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = getLocalDateKey(yesterdayDate);
+
+  if (streak.lastActiveDate === yesterday) {
+    streak.count += 1;
+  } else {
+    streak.count = 1;
+  }
+
+  streak.lastActiveDate = today;
+
+  localStorage.setItem(
+    "reachingGoalsStreak",
+    JSON.stringify(streak)
+  );
+
+  updateStreakDisplay();
+}
+    function renderTasks() {
     const list = $("task-list");
     list.innerHTML = "";
     if (!tasks.length) list.innerHTML = '<div class="empty">No tasks yet. Add one small step to begin.</div>';
@@ -857,7 +948,17 @@ input[type="date"] {
       const row = document.createElement("div");
       row.className = "task" + (task.done ? " done" : "");
       const check = document.createElement("input"); check.type = "checkbox"; check.checked = task.done;
-      check.addEventListener("change", () => { task.done = check.checked; write("tasks", tasks); renderTasks(); updateOverview(); });
+      check.addEventListener("change", () => {
+  task.done = check.checked;
+  write("tasks", tasks);
+
+  if (check.checked) {
+    recordStreakActivity();
+  }
+
+  renderTasks();
+  updateOverview();
+});
       const label = document.createElement("span"); label.className = "task-text"; label.textContent = task.text;
       const date = document.createElement("span"); date.className = "task-date"; date.textContent = task.date;
       const del = document.createElement("button"); del.className = "delete-task"; del.textContent = "×"; del.setAttribute("aria-label", "Delete task");
@@ -1063,6 +1164,7 @@ window.showPage("home");
   }
 });
   
+  updateStreakDisplay();
   
   </script>
 </body>
