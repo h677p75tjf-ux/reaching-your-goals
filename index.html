@@ -393,24 +393,16 @@ select {
 
 .home-title {
   font-family: "Arial Black", Arial, sans-serif !important;
-  font-size: clamp(44px, 8vw, 76px);
-  font-weight: 900 !important;
-  line-height: 1.15;
-  letter-spacing: -2px;
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -3px;
   color: #FFFFFF;
-  text-align: left !important;
+  text-align: left;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   margin: 0 0 42px;
-}
-
-.home-title .title-second-line {
-  display: block;
-  font-family: "Arial Black", Arial, sans-serif !important;
-  font-weight: 900 !important;
-  margin-left: 0;
-  text-align: left !important;
 }
 #home-goal {
   color: #FFFFFF;
@@ -508,6 +500,27 @@ textarea::placeholder {
 input[type="date"] {
   color-scheme: light;
 }
+/* DARK THEME INPUT FIELDS */
+
+input,
+textarea,
+select {
+  background-color: #D1D1D6 !important;
+  color: #111111 !important;
+  border: 1px solid #444444 !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777777 !important;
+  opacity: 1;
+}
+
+input[type="date"] {
+  color-scheme: light;
+}
 </style>
 </head>
 <body>
@@ -563,8 +576,9 @@ input[type="date"] {
     <div class="home-greeting" id="home-greeting"></div>
 
 <h2 class="home-title">
-  Reaching Your<br>
-  <span class="title-second-line">Goals</span>
+  Reaching<br>
+  Your<br>
+  Goals
 </h2>
 
     <div class="motivation-panel">
