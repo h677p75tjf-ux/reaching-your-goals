@@ -436,7 +436,25 @@ select {
   transform: scale(0.95);
   filter: brightness(0.88);
 }
+/* LIGHT GRAY INPUT FIELDS */
 
+input,
+textarea,
+select {
+  background-color: #E5E5E5 !important;
+  color: #111111 !important;
+  border: 1px solid #444444;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+input[type="date"] {
+  color-scheme: light;
+}
 </style>
 </head>
 <body>
